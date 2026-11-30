@@ -1,170 +1,83 @@
 
 class Burger {
-  final String _name;
-  final double _price;
-  final String _image;
-  final int _beefPatties;
-  final int _chickenFillets;
+  final String name;
+  final double price;
+  final String image;
+  final int beefPatties;
+  final int chickenFillets;
 
-  Burger(
-      this._name,
-      this._price,
-      this._image,
-      this._beefPatties,
-      this._chickenFillets,
-      );
-
-  String get name => _name;
-  double get price => _price;
-  String get image => _image;
-  int get beefPatties => _beefPatties;
-  int get chickenFillets => _chickenFillets;
+  Burger(this.name, this.price, this.image,
+      this.beefPatties, this.chickenFillets);
 
   @override
   String toString() {
-    return '$_name - \$${_price.toStringAsFixed(2)}';
+    return name;
   }
 }
 
 List<Burger> burgers = [
-  Burger(
-    'Single Beef',
-    5.00,
-    'assets/images/single_beef.jpg',
-    1,
-    0,
-  ),
-  Burger(
-    'Double Beef',
-    7.00,
-    'assets/images/double_beef.jpg',
-    2,
-    0,
-  ),
-  Burger(
-    'Single Chicken',
-    5.50,
-    'assets/images/single_chicken.jpg',
-    0,
-    1,
-  ),
-  Burger(
-    'Double Chicken',
-    7.90,
-    'assets/images/double_chicken.jpg',
-    0,
-    2,
-  ),
+  Burger('Single Beef', 5,
+      'assets/images/single_beef.jpg', 1, 0),
+
+  Burger('Double Beef', 7,
+      'assets/images/double_beef.jpg', 2, 0),
+
+  Burger('Single Chicken', 5.5,
+      'assets/images/single_chicken.jpg', 0, 1),
+
+  Burger('Double Chicken', 7.9,
+      'assets/images/double_chicken.jpg', 0, 2),
 ];
 
 class BurgerBatch {
-  final int _burgerIndex;
-  final int _cheeseSlices;
-  final bool _ketchup;
-  final bool _mayonnaise;
-  final bool _bbq;
-  final int _quantity;
+  final Burger burger;
+  final int cheese;
+  final bool ketchup;
+  final bool mayonnaise;
+  final bool bbq;
 
-  BurgerBatch(
-      this._burgerIndex,
-      this._cheeseSlices,
-      this._ketchup,
-      this._mayonnaise,
-      this._bbq,
-      this._quantity,
-      );
+  int _quantity = 1;
 
-  int get burgerIndex => _burgerIndex;
-  int get cheeseSlices => _cheeseSlices;
-  bool get ketchup => _ketchup;
-  bool get mayonnaise => _mayonnaise;
-  bool get bbq => _bbq;
+  BurgerBatch(this.burger, this.cheese,
+      this.ketchup, this.mayonnaise,
+      this.bbq, int quantity) {
+    this.quantity = quantity;
+  }
+
   int get quantity => _quantity;
 
-  Burger get burger => burgers[_burgerIndex];
+  set quantity(int value) {
+    if (value < 1 || value > 20) {
+      throw Exception('Quantity must be between 1 and 20');
+    }
 
-  String get name => burger.name;
-  String get image => burger.image;
+    _quantity = value;
+  }
 
-  double getSellingValue() {
-    double price = burger.price;
-
-    price += _cheeseSlices * 0.50;
-
-    return price * _quantity;
+  double getSellingPrice() {
+    return (burger.price + cheese * 0.5) * quantity;
   }
 
   double getIngredientCost() {
-    double cost = 0.50 + 0.20;
+    double cost = 0.5 + 0.2;
 
-    cost += burger.beefPatties * 1.40;
+    cost += burger.beefPatties * 1.4;
     cost += burger.chickenFillets * 1.65;
-    cost += _cheeseSlices * 0.30;
+    cost += cheese * 0.3;
 
-    if (_ketchup) {
-      cost += 0.10;
+    if (ketchup) {
+      cost += 0.1;
     }
 
-    if (_mayonnaise) {
-      cost += 0.10;
+    if (mayonnaise) {
+      cost += 0.1;
     }
 
-    if (_bbq) {
-      cost += 0.10;
+    if (bbq) {
+      cost += 0.1;
     }
 
-    return cost * _quantity;
-  }
-
-  int getBeefPatties() {
-    return burger.beefPatties * _quantity;
-  }
-
-  int getChickenFillets() {
-    return burger.chickenFillets * _quantity;
-  }
-
-  int getCheeseSlices() {
-    return _cheeseSlices * _quantity;
-  }
-
-  int getKetchupPortions() {
-    return _ketchup ? _quantity : 0;
-  }
-
-  int getMayonnaisePortions() {
-    return _mayonnaise ? _quantity : 0;
-  }
-
-  int getBbqPortions() {
-    return _bbq ? _quantity : 0;
-  }
-
-  String getSaucesText() {
-    List<String> sauces = [];
-
-    if (_ketchup) {
-      sauces.add('Ketchup');
-    }
-
-    if (_mayonnaise) {
-      sauces.add('Mayonnaise');
-    }
-
-    if (_bbq) {
-      sauces.add('BBQ');
-    }
-
-    if (sauces.isEmpty) {
-      return 'No sauces';
-    }
-
-    return sauces.join(', ');
-  }
-
-  @override
-  String toString() {
-    return '$_quantity x $name';
+    return cost * quantity;
   }
 }
 
